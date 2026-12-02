@@ -49,15 +49,19 @@ get_vector <- function(folder, match = NULL, poly = NULL, source = "gee", ext = 
 #' @description 
 #' Reads in lines from an OSM PBF file and filters by default to "highways" objects
 #' 
-#' @usage get_osm(folder, match, type)
+#' @usage get_osm(raw_folder, proc_folder, match, type)
 #' 
-#' @param folder character. The name of the dataset folder
+#' @param raw_folder character. Filepath to the folder containing the raw OSM data.
+#' @param proc_folder character. Filepath to a folder to store the processed data.
+#' It will be created if it doesn't already exist.
 #' @param match character. A string (e.g., country name) to match in the target file(s)
 #' @param layer character. The key to filter resulting data on
 
-get_osm <- function(proc_folder, raw_folder, match, source = "osm", type = "highway") {
+get_osm <- function(raw_folder, proc_folder, match, source = "osm", type = "highway") {
   
   match <- data_lookup[data_lookup$country == match,][[source]]
+  
+  if (!dir.exists(proc_folder)) dir.create(proc_folder)
   
   proc_files <- Sys.glob(paste0(proc_folder, "/*", match, "*.gpkg"))
   

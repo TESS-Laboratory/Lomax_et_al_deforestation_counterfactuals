@@ -112,11 +112,11 @@ rivers <- get_vector("data/raw/vector/Lin2021_rivers", match = COUNTRY, source =
   st_transform(CRS)
 roads_grip <- get_vector("data/raw/vector/GRIP_roads", match = COUNTRY, source = "grip", poly = country) %>%
   st_transform(CRS)
-roads_osm <- get_osm("data/processed/vector/osm", "data/raw/vector/osm", match = COUNTRY) %>%
+roads_osm <- get_osm("data/raw/vector/osm", "data/processed/vector/osm", match = COUNTRY) %>%
   st_transform(CRS)
 protected_areas <- get_vector("data/raw/vector/protected_areas", match = COUNTRY, ext = ".geojson") %>%
   st_transform(CRS)
-redd_projects <- st_read("data/processed/vector/redd_polys_renoster.gpkg") %>%
+redd_projects <- st_read("data/processed/vector/renoster_polys.gpkg") %>%
   filter(Country == COUNTRY) %>%
   st_transform(CRS) 
 
@@ -284,7 +284,7 @@ for (i in POLY_SIZE) {
   ### 5. Filter to polygons meeting selection criteria --------
   
   # Remove polygons intersecting REDD projects or protected areas designated since 1990.
-  protected_areas_new <- filter(protected_areas, STATUS_YR >= 1991)
+  protected_areas_new <- filter(protected_areas, STATUS_YR >= 1991 | STATUS_YR == 0)
   
   grid_filtered <- grid %>%
     filter_disjoint(redd_projects) %>%
